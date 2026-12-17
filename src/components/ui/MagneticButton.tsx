@@ -14,6 +14,7 @@ interface MagneticButtonProps {
   variant?: Variant;
   className?: string;
   external?: boolean;
+  download?: boolean | string;
   ariaLabel?: string;
 }
 
@@ -33,6 +34,7 @@ export function MagneticButton({
   variant = "primary",
   className,
   external,
+  download,
   ariaLabel,
 }: MagneticButtonProps) {
   const ref = useRef<HTMLElement>(null);
@@ -77,6 +79,7 @@ export function MagneticButton({
         {...sharedProps}
         href={href}
         onClick={onClick}
+        download={download}
         target={external ? "_blank" : undefined}
         rel={external ? "noopener noreferrer" : undefined}
         className={classes}

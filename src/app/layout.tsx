@@ -123,6 +123,12 @@ export default function RootLayout({
         className={`${inter.variable} ${sora.variable} ${mono.variable} font-sans antialiased`}
       >
         <StructuredData />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:border focus:border-border focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground focus:shadow-soft"
+        >
+          Skip to content
+        </a>
         <ThemeProvider>
           <LanguageProvider>
             <CommandPaletteProvider>
@@ -132,7 +138,9 @@ export default function RootLayout({
             <ScrollProgress />
             <CursorProvider />
             <Navbar />
-            <main className="relative">{children}</main>
+            <main id="main" tabIndex={-1} className="relative focus:outline-none">
+              {children}
+            </main>
             <BackToTop />
             </CommandPaletteProvider>
           </LanguageProvider>

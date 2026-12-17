@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, Mail, MapPin } from "lucide-react";
+import { ArrowRight, Download, Mail, MapPin } from "lucide-react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { Typewriter } from "@/components/ui/Typewriter";
 import { AnimatedHeadline } from "@/components/ui/AnimatedHeadline";
@@ -106,6 +106,17 @@ export function Hero() {
             <Mail className="h-4 w-4" />
             {ui.hero.getInTouch}
           </MagneticButton>
+          {person.resumeUrl && (
+            <MagneticButton
+              variant="ghost"
+              href={person.resumeUrl}
+              download="Adam_Palo_CV.pdf"
+              ariaLabel={ui.contact.downloadCv}
+            >
+              <Download className="h-4 w-4" />
+              {ui.contact.downloadCv}
+            </MagneticButton>
+          )}
         </motion.div>
 
         {/* Socials + location */}
